@@ -1,7 +1,7 @@
 /* Font Import */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
 
-/* Last Updated: By Antigravity (Import Layout Fix - Robust Grid) */
+/* Last Updated: By Antigravity (Sold Badges & Inventory Update) */
 
 :root {
     /* Color Palette - Dark Premium */
@@ -324,12 +324,11 @@ img {
     text-align: center;
 }
 
-/* Base style for square images (mostly About section) */
+/* Base style for square images */
 .facade-image {
     width: 100%;
     max-width: 450px;
     aspect-ratio: 1/1;
-    /* Default to square for About image */
     object-fit: cover;
     border-radius: 20px;
     margin: 0 auto;
@@ -344,11 +343,9 @@ img {
     box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
 }
 
-/* --- Import Section Grid Structure (FIX) --- */
-
+/* Import Section Grid Structure */
 .import-grid {
     display: grid;
-    /* Barrier: 50% Image | 5% GAP | 45% Text */
     grid-template-columns: 50% 45%;
     gap: 5%;
     align-items: center;
@@ -357,26 +354,18 @@ img {
 
 .import-image {
     width: 100%;
-    /* Keep it clean */
 }
 
-/* SPECIFIC Override for Import Image to release Aspect Ratio */
 .import-image img,
 .import-image .facade-image {
     width: 100%;
     height: auto;
-    /* Released height */
     aspect-ratio: auto;
-    /* Release square constraint */
     max-width: 100%;
-    /* Ensure it fills column */
     object-fit: contain;
-    /* Don't crop */
     border-radius: 20px;
     box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
-    /* Neon Glow */
     border: none;
-    /* Optional/Adjustable */
 }
 
 .import-text {
@@ -386,7 +375,6 @@ img {
 .import-text p {
     font-size: 1.1rem;
     line-height: 1.8;
-    /* Comfortable Reading */
     margin-bottom: 25px;
     color: var(--text-secondary);
 }
@@ -505,6 +493,28 @@ img {
 
 .car-card:hover .car-image {
     transform: scale(1.05);
+}
+
+/* --- SOLD BADGE & EFFECTS --- */
+.badge-vendido {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff0000;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    z-index: 5;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    letter-spacing: 1px;
+}
+
+/* Apply this class to images of sold cars */
+.sold-effect {
+    filter: grayscale(0.2) brightness(0.8);
 }
 
 .car-info {
@@ -727,18 +737,13 @@ img {
 
 /* Tablet & Mobile Breakpoint for Import Section */
 @media (max-width: 991px) {
-
-    /* Consulting Grid Adjustment */
     .consulting-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Import Section - Stacking */
     .import-grid {
         grid-template-columns: 1fr;
-        /* Single column */
         gap: 40px;
-        /* Vertical gap */
     }
 
     .import-image img {
@@ -827,7 +832,6 @@ img {
         flex: 0 0 85vw;
     }
 
-    /* Consulting Grid 2x2 on Mobile */
     .consulting-grid {
         grid-template-columns: repeat(2, 1fr);
         column-gap: 15px;
