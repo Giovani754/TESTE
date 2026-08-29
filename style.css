@@ -328,7 +328,7 @@ img {
 .facade-image {
     width: 100%;
     max-width: 450px;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 20px;
     margin: 0 auto;
